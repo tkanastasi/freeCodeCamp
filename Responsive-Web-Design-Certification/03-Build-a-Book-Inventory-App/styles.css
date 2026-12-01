@@ -24,7 +24,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 40px 24px;
+  padding: 40px 20px;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: Arial, sans-serif;
@@ -46,18 +46,37 @@ body::after {
 }
 
 .projects-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: fixed;
   z-index: 2;
-  top: 35%;
-  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
   writing-mode: vertical-rl;
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
   letter-spacing: 1px;
-  color: var(--color-terracotta);
+  color: #24231f;
   text-decoration: none;
+}
+.github-mark {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: currentColor;
+  transform: rotate(90deg);
+}
+
+.github-handle {
+  color: #24231f;
+}
+
+.projects-home-link:hover .github-handle,
+.projects-home-link:focus-visible .github-handle {
+  color: #b96347;
 }
 
 .projects-home-link:hover {
@@ -400,20 +419,17 @@ span[class~="three"] span {
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1230px) {
   .projects-home-link {
     position: static;
     display: block;
     width: fit-content;
-    margin: 34px auto 4px;
+    margin: 40px auto 0;
     writing-mode: horizontal-tb;
   }
 }
 
 @media (max-width: 900px) {
-  body {
-    padding-inline: 20px;
-  }
 
   tbody td {
     padding-block: 18px;
@@ -480,5 +496,14 @@ span[class~="three"] span {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+@media (max-width: 1230px) {
+  .projects-home-link {
+    transform: none;
+  }
+
+  .projects-home-link .github-mark {
+    transform: none;
   }
 }

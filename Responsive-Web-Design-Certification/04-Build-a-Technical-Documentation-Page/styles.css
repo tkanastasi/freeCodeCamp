@@ -341,12 +341,16 @@ kbd {
 }
 
 .projects-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: fixed;
   z-index: 4;
-  top: 35%;
-  right: 18px;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
   writing-mode: vertical-rl;
-  color: var(--color-terracotta);
+  color: #24231f;
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -354,22 +358,46 @@ kbd {
   letter-spacing: 1px;
   text-decoration: none;
 }
+.github-mark {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: currentColor;
+  transform: rotate(90deg);
+}
+
+.github-handle {
+  color: #24231f;
+}
+
+.projects-home-link:hover .github-handle,
+.projects-home-link:focus-visible .github-handle {
+  color: #b96347;
+}
 
 .projects-home-link:hover {
   color: var(--color-ink);
 }
 
 @media (max-width: 1200px) {
-  body {
-    padding-bottom: 40px;
+  #main-doc {
+    padding-bottom: 0;
+  }
+
+  #main-doc > .main-section:last-child {
+    margin-bottom: 0;
   }
 
   .projects-home-link {
     position: static;
     display: block;
     width: fit-content;
-    margin: 34px auto 4px;
+    margin: 40px clamp(28px, 5vw, 72px) 0 auto;
     writing-mode: horizontal-tb;
+  }
+
+  body {
+    padding-bottom: 40px;
   }
 
   .page-header .eyebrow {
@@ -378,6 +406,10 @@ kbd {
 }
 
 @media (max-width: 900px) {
+  .projects-home-link {
+    margin: 40px auto 0;
+  }
+
   #navbar {
     position: relative;
     inset: auto;
@@ -399,7 +431,7 @@ kbd {
 
   #main-doc {
     margin-left: 0;
-    padding: 32px 24px 56px;
+    padding: 32px 24px 0px;
   }
 }
 
@@ -418,7 +450,7 @@ kbd {
   }
 
   #main-doc {
-    padding: 24px 14px 44px;
+    padding: 24px 14px 0px;
   }
 
   .page-header {
@@ -471,5 +503,14 @@ kbd {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+@media (max-width: 1200px) {
+  .projects-home-link {
+    transform: none;
+  }
+
+  .projects-home-link .github-mark {
+    transform: none;
   }
 }

@@ -629,11 +629,15 @@ footer p {
 }
 
 .projects-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: fixed;
   z-index: 2;
-  top: 35%;
-  left: 24px;
-  color: var(--color-terracotta);
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  color: #24231f;
   font-family: system-ui, "Segoe UI", Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -641,6 +645,22 @@ footer p {
   letter-spacing: 1px;
   text-decoration: none;
   writing-mode: vertical-rl;
+}
+.github-mark {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: currentColor;
+  transform: rotate(90deg);
+}
+
+.github-handle {
+  color: #24231f;
+}
+
+.projects-home-link:hover .github-handle,
+.projects-home-link:focus-visible .github-handle {
+  color: #b96347;
 }
 
 .projects-home-link:hover,
@@ -673,16 +693,24 @@ footer p {
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1250px) {
   body {
     padding-bottom: 40px;
+  }
+}
+
+
+
+@media (max-width: 1250px) {
+  main {
+    margin-bottom: 0;
   }
 
   .projects-home-link {
     position: static;
     display: block;
     width: fit-content;
-    margin: 34px auto 4px;
+    margin: 40px auto 0;
     writing-mode: horizontal-tb;
   }
 }
@@ -755,7 +783,7 @@ footer p {
 
   main {
     margin-top: 22px;
-    margin-bottom: 30px;
+    margin-bottom: 0;
   }
 
   .project-header .eyebrow {
@@ -845,5 +873,14 @@ footer p {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+@media (max-width: 1250px) {
+  .projects-home-link {
+    transform: none;
+  }
+
+  .projects-home-link .github-mark {
+    transform: none;
   }
 }

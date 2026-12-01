@@ -207,7 +207,7 @@ h1 a {
 
 .activity-map rect.exam-day {
   fill: #e5c96f;
-  animation: exam-shimmer 1.8s ease-in-out 1;
+  animation: exam-shimmer 1.8s ease-in-out 3;
 }
 
 @keyframes exam-shimmer {
