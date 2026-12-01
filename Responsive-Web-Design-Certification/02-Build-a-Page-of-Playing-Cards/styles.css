@@ -31,6 +31,22 @@ body {
   color: #24231f;
   text-decoration: none;
 }
+.projects-index-link,
+.github-profile-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.projects-index-link:hover,
+.projects-index-link:focus-visible {
+  color: #b96347;
+}
+
+.github-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 .github-mark {
   width: 16px;
   height: 16px;
@@ -43,8 +59,8 @@ body {
   color: #24231f;
 }
 
-.projects-home-link:hover .github-handle,
-.projects-home-link:focus-visible .github-handle {
+.github-profile-link:hover .github-handle,
+.github-profile-link:focus-visible .github-handle {
   color: #b96347;
 }
 
@@ -52,7 +68,7 @@ body {
   color: #24231f;
 }
 
-.projects-home-link:focus-visible {
+.projects-home-link a:focus-visible {
   outline: 3px solid #b96347;
   outline-offset: 4px;
 }
@@ -352,12 +368,22 @@ header h1 {
   .playing-card-shell {
     margin-bottom: 40px;
   }
+
   .projects-home-link {
     position: static;
     display: block;
     width: fit-content;
     margin: 40px auto 0;
     writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .projects-home-link .github-mark {
+    transform: translateY(2px);
+  }
+
+  .github-profile-link {
+    align-items: baseline;
   }
 }
 
@@ -395,10 +421,6 @@ header h1 {
     gap: 14px;
   }
 
-  .playing-card-shell {
-    margin-bottom: 24px;
-  }
-
   .left,
   .right {
     font-size: 22px;
@@ -415,17 +437,5 @@ header h1 {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-@media (max-width: 1280px) {
-  .playing-card-shell {
-    margin-bottom: 40px;
-  }
-  .projects-home-link {
-    transform: none;
-  }
-
-  .projects-home-link .github-mark {
-    transform: none;
   }
 }
