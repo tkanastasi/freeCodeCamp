@@ -76,8 +76,8 @@ body {
 body::after {
   content: "✳";
   position: fixed;
-  right: 35px;
-  bottom: 25px;
+  right: 3%;
+  bottom: 11%;
   font-size: 90px;
   color: #a3ad7d;
   opacity: 0.8;
